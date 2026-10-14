@@ -29,7 +29,7 @@
                 </li>
             </ul>
 
-            <!-- Carrito vacío y total (añadido) -->
+           
             <div th:if="${#lists.isEmpty(cartItems)}" class="alert alert-info">El carrito está vacío.</div>
             <div th:unless="${#lists.isEmpty(cartItems)}" class="d-flex justify-content-end mt-3">
                 <h4>Total: <span th:text="${total} + ' €'">0.00 €</span></h4>

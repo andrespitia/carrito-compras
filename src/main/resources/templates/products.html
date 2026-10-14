@@ -23,17 +23,17 @@
 
     <h1 class="text-center my-5">Catálogo de Productos</h1>
 
-    <!-- Mensajes de confirmación y error (añadido) -->
+    
         <div th:if="${message}" class="alert alert-success" role="status" th:text="${message}">Mensaje</div>
         <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}">Error</div>
 
-    <!-- Acciones generales -->
+    
     <div class="d-flex flex-wrap gap-2 mb-4">
         <a th:href="@{/cart}" class="btn btn-secondary">
             Ver Carrito
         </a>
 
-        <!-- Solo administradores -->
+        
         <a th:href="@{/products/add}"
            sec:authorize="hasRole('ADMIN')"
            class="btn btn-success">
@@ -47,7 +47,7 @@
         </a>
     </div>
 
-    <!-- Catálogo -->
+    
     <div class="row">
         <div th:each="product : ${products}" class="col-md-4">
             <div class="card mb-4">
@@ -65,7 +65,7 @@
                         </span> €
                     </p>
 
-                    <!-- Carrito -->
+                    
                     <form th:action="@{/cart/add/{id}(id=${product.id})}"
                           method="post"
                           class="mb-2">
@@ -80,7 +80,7 @@
                         </button>
                     </form>
 
-                    <!-- Operaciones exclusivas de ADMIN -->
+                    
                     <div sec:authorize="hasRole('ADMIN')"
                          class="d-flex gap-2">
 

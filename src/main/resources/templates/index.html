@@ -8,7 +8,7 @@
 </head>
 <body>
     <div class="container">
-        <!-- Sesión del usuario (añadido) -->
+        
         <div class="d-flex justify-content-end align-items-center gap-2 mt-3">
             <span sec:authorize="isAuthenticated()" class="text-muted">
                 Sesión iniciada como <strong sec:authentication="name">usuario</strong>
@@ -21,14 +21,14 @@
 
         <h1 class="text-center my-5">Bienvenido a Nuestra Aplicación de E-commerce</h1>
 
-        <!-- Botones principales -->
+        
         <div class="text-center mb-5">
             <a href="/products" class="btn btn-primary btn-lg me-3">Ver Catálogo de Productos</a>
             <a href="/cart" class="btn btn-secondary btn-lg me-3">Ver Carrito</a>
             <a href="/admin" class="btn btn-warning btn-lg">Administrar Productos</a>
         </div>
 
-        <!-- Sección de Noticias -->
+        
         <div class="row">
             <div class="col-md-12">
                 <div class="card">
