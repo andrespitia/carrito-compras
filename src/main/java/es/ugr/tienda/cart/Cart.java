@@ -15,10 +15,10 @@ public class Cart implements Serializable {
 
     public static final int MAX_QUANTITY = 99;
 
-    /** Clave: id del producto. LinkedHashMap mantiene el orden en que se añadieron. */
+    
     private final Map<Long, CartItem> items = new LinkedHashMap<>();
 
-    /** Añade un producto; si ya estaba, suma la cantidad (máximo 99). */
+    
     public void add(Product product, int quantity) {
         if (quantity < 1) {
             throw new IllegalArgumentException("La cantidad debe ser al menos 1");
@@ -32,7 +32,7 @@ public class Cart implements Serializable {
         }
     }
 
-    /** Cambia la cantidad de una línea; con 0 o menos la elimina. */
+    
     public void updateQuantity(Long productId, int quantity) {
         if (quantity <= 0) {
             remove(productId);

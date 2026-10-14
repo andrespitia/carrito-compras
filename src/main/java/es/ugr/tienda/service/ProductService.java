@@ -33,13 +33,13 @@ public class ProductService {
                         "No existe el producto con id " + id));
     }
 
-    /** Crea un producto nuevo (el id lo genera la base de datos). */
+    
     public Product create(Product product) {
         product.setId(null);
         return repository.save(product);
     }
 
-    /** Actualiza nombre y precio de un producto existente; 404 si no existe. */
+   
     public Product update(Long id, Product data) {
         Product product = findById(id);
         product.setName(data.getName());

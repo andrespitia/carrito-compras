@@ -30,7 +30,7 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) {
         if (usuarioRepository.count() == 0) {
-            // Las contraseñas se guardan cifradas
+            
             usuarioRepository.save(new Usuario("admin", passwordEncoder.encode("admin123"), "ADMIN"));
             usuarioRepository.save(new Usuario("usuario", passwordEncoder.encode("usuario123"), "USER"));
         }
