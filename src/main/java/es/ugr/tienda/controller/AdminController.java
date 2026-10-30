@@ -37,8 +37,7 @@ public class AdminController {
     @GetMapping("/export")
     public ResponseEntity<byte[]> export() {
         String script = exportService.exportProducts();
-        String fileName = "productos_"
-                + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")) + ".sql";
+        String fileName = "productos_" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")) + ".sql";
 
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + fileName + "\"")
