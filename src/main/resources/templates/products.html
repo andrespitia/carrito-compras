@@ -64,6 +64,15 @@
                             0.00
                         </span> €
                     </p>
+                    
+                    <p class="card-text text-muted"
+                       th:if="${product.description}"
+                       th:text="${product.description}">Descripción</p>
+
+                    <p class="card-text">
+                        <span class="badge bg-success"
+                              th:text="${product.stock} + ' unidades disponibles'">0 unidades</span>
+                    </p>
 
                     
                     <form th:action="@{/cart/add/{id}(id=${product.id})}"

@@ -27,6 +27,7 @@ public class ProductController {
     @GetMapping
     public String list(Model model) {
         model.addAttribute("products", productService.findAll());
+        model.addAttribute("products", productService.findInStock());
         return "products";
     }
 

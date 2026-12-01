@@ -25,6 +25,10 @@ public class ProductService {
     public List<Product> findAll() {
         return repository.findAll(Sort.by("name"));
     }
+    
+    public List<Product> findInStock() {
+        return repository.findByStockGreaterThanOrderByNameAsc(0);
+    }
 
     @Transactional(readOnly = true)
     public Product findById(Long id) {
@@ -52,4 +56,5 @@ public class ProductService {
     public void delete(Long id) {
         repository.delete(findById(id));
     }
+    
 }
