@@ -44,6 +44,8 @@ public class ProductService {
         Product product = findById(id);
         product.setName(data.getName());
         product.setPrice(data.getPrice());
+        product.setDescription(data.getDescription());
+        product.setStock(data.getStock());        
         return repository.save(product);
     }
 

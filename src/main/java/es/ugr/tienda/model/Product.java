@@ -25,12 +25,36 @@ public class Product {
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
+    
+    @Size(max = 500, message = "La descripción no puede superar los 500 caracteres")
+    @Column(length = 500)
+    private String description;
+
+    //la cantidad debees mayor a 0 o se coloca 0 en stock
+    @Min(value = 0, message = "El stock no puede ser negativo")
+    @Column(nullable = false)
+    private Integer stock = 0;
+
+    
+    @Size(max = 500, message = "La URL de la imagen no puede superar los 500 caracteres")
+    @Column(length = 500)
+    private String imageUrl;
+
     public Product() {
     }
 
     public Product(String name, BigDecimal price) {
         this.name = name;
         this.price = price;
+    }
+
+    
+    public Product(String name, BigDecimal price, String description, Integer stock) {
+        this.name = name;
+        this.price = price;
+        this.description = description;
+        this.stock = stock;
+        
     }
 
     public Long getId() { return id; }
@@ -41,4 +65,12 @@ public class Product {
 
     public BigDecimal getPrice() { return price; }
     public void setPrice(BigDecimal price) { this.price = price; }
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+    public Integer getStock() { return stock; }
+    public void setStock(Integer stock) { this.stock = stock == null ? 0 : stock; }
+
+    
 }

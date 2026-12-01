@@ -17,6 +17,7 @@ public class ExportService {
     }
 
     public String exportProducts() {
+    	//Ejecuta el comando SCRIPT TABLE PRODUCTS de H2 con JdbcTemplate, que genera el CREATE TABLE y los INSERT
         List<String> statements = jdbcTemplate.queryForList("SCRIPT TABLE PRODUCTS", String.class);
 
         StringBuilder sb = new StringBuilder();

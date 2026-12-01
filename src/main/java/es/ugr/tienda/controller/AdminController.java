@@ -37,6 +37,7 @@ public class AdminController {
     @GetMapping("/export")
     public ResponseEntity<byte[]> export() {
         String script = exportService.exportProducts();
+        //aqui es donde hace la exportacion del sql con el nombre 
         String fileName = "productos_" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss")) + ".sql";
 
         return ResponseEntity.ok()
