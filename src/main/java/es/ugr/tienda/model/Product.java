@@ -35,11 +35,7 @@ public class Product {
     @Column(nullable = false)
     private Integer stock = 0;
 
-    
-    @Size(max = 500, message = "La URL de la imagen no puede superar los 500 caracteres")
-    @Column(length = 500)
-    private String imageUrl;
-
+        
     public Product() {
     }
 
