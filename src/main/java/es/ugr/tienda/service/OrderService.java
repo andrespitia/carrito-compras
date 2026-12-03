@@ -12,7 +12,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
-/** Lógica de compra: comprobar stock, descontarlo y guardar el pedido. */
+
 @Service
 public class OrderService {
 
@@ -24,16 +24,13 @@ public class OrderService {
         this.productService = productService;
     }
 
-    /**
-     * Crea el pedido. Todo o nada: si un producto no tiene stock suficiente,
-     * se lanza 409 y @Transactional deshace los descuentos ya hechos.
-     */
+   
     @Transactional
     public Order placeOrder(String username, OrderRequest request) {
         Order order = new Order(username);
 
         for (OrderRequest.Item item : request.items()) {
-            Product product = productService.findById(item.productId());   // 404 si no existe
+            Product product = productService.findById(item.productId());   
 
             if (product.getStock() < item.quantity()) {
                 throw new ResponseStatusException(HttpStatus.CONFLICT,
@@ -48,7 +45,7 @@ public class OrderService {
         return orderRepository.save(order);
     }
 
-    /** Pedidos del usuario. */
+
     public List<Order> findByUser(String username) {
         return orderRepository.findByUsernameOrderByCreatedAtDesc(username);
     }
